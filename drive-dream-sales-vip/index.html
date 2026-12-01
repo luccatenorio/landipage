@@ -2084,7 +2084,8 @@
 
     // Captura e persiste sinais de atribuicao Meta Ads (fbclid, _fbc, _fbp e UTMs) logo na entrada da LP
     const DDS_CLICK_TRACKER_URL = 'https://bxrhrkhqyftptztnonkg.supabase.co/functions/v1/lp-click-tracker';
-    window.DDS_ACTIVE_GROUP_URL = DDS_CLICK_TRACKER_URL + '?redirect=1';
+    const DDS_FALLBACK_GROUP_URL = 'https://chat.whatsapp.com/BTU81H8pRx9E95EGYZru8d'; // DRIVE DREAM SALES (13)
+    window.DDS_ACTIVE_GROUP_URL = DDS_FALLBACK_GROUP_URL;
 
     function applyDynamicWhatsAppHref(url) {
       if (!url || typeof url !== 'string' || !url.startsWith('http')) return;
@@ -2093,6 +2094,9 @@
         el.setAttribute('href', url);
       });
     }
+
+    // Aplica imediatamente o link ativo da Comunidade 13 e sincroniza em tempo real com o CRM
+    applyDynamicWhatsAppHref(DDS_FALLBACK_GROUP_URL);
 
     (function syncActiveWhatsAppGroup() {
       try {
